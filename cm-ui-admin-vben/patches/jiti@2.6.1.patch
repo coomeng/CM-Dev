@@ -1,0 +1,14 @@
+diff --git a/lib/jiti.mjs b/lib/jiti.mjs
+index 90407542025000ba6fc5b1d30c9dcc50cdeb4921..615acbee5d99d5c51abcfcea8a99c454b566e0c3 100644
+--- a/lib/jiti.mjs
++++ b/lib/jiti.mjs
+@@ -1,6 +1,8 @@
+-import { createRequire } from "node:module";
++import * as nodeModule from "node:module";
+ import _createJiti from "../dist/jiti.cjs";
+ 
++const createRequire = nodeModule.createRequire || (() => () => ({}));
++
+ function onError(err) {
+   throw err; /* ↓ Check stack trace ↓ */
+ }
